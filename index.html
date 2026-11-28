@@ -54,7 +54,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 125px;
     }
 
     body {
@@ -83,36 +83,46 @@
       z-index: 100;
     }
 
+    /* Nagłówek ma dwa wiersze: markę oraz menu */
     .nav {
-	  display: flex;
+      display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      min-height: 75px;
-      position: relative;
+      gap: 8px;
+      padding: 8px 0 12px;
     }
 
-    .logo {
-	  position: absolute;
-      left: 0;
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #35d0c3;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
     }
 
-    .logo img {
+    .brand img {
       display: block;
-      width: 138px;
-      height: 62px;
+      width: 58px;
+      height: 48px;
       object-fit: contain;
-      border-radius: 5px;
+      border-radius: 4px;
     }
 
     nav {
-     display: flex;
-     justify-content: center;
-     gap: 28px;
-   }
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+    }
 
     nav a {
       color: #c8d7e5;
       font-size: 14px;
+      padding: 4px 2px;
       transition: color 0.2s;
     }
 
@@ -192,9 +202,10 @@
       background: #091b2e;
     }
 
+    /* Dwa kafelki usług w każdym wierszu */
     .service-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
 
@@ -326,6 +337,7 @@
       font-size: 12px;
     }
 
+    /* Etykiety dostępne dla czytników ekranu */
     .sr-only {
       position: absolute;
       width: 1px;
@@ -347,10 +359,6 @@
     }
 
     @media (max-width: 750px) {
-      .service-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
       .contact-grid {
         grid-template-columns: 1fr;
       }
@@ -366,28 +374,25 @@
 
     @media (max-width: 550px) {
       .nav {
-        flex-direction: column;
-        padding: 10px 0;
-        gap: 8px;
+        gap: 5px;
+        padding: 7px 0 10px;
+      }
+
+      .brand {
+        font-size: 20px;
+      }
+
+      .brand img {
+        width: 48px;
+        height: 40px;
       }
 
       nav {
-        gap: 16px;
-        flex-wrap: wrap;
-        justify-content: center;
+        gap: 4px 18px;
       }
 
       nav a {
         font-size: 13px;
-      }
-
-      .logo img {
-        width: 122px;
-        height: 52px;
-      }
-
-      .service-grid {
-        grid-template-columns: 1fr;
       }
 
       h1 {
@@ -411,15 +416,22 @@
         gap: 8px;
       }
     }
+
+    @media (max-width: 420px) {
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
 <body>
   <header>
     <div class="container nav">
-      <a href="#start" class="logo" aria-label="MorsData – strona główna">
-        <!-- Zmień ścieżkę w src na lokalizację swojego pliku logo. -->
-        <img src=".\logo.png" alt="Logo MorsData">
+      <a href="#start" class="brand" aria-label="MorsData – strona główna">
+        <!-- Podmień logo.png na ścieżkę do swojego pliku graficznego. -->
+        <img src="./logo.png" alt="">
+        <span>MorsData</span>
       </a>
 
       <nav aria-label="Menu główne">
@@ -461,8 +473,8 @@
             <h3>Odzyskiwanie danych</h3>
             <p>
               Pomoc w przypadku utraty plików, przypadkowego usunięcia
-              danych lub problemów z dostępem do nośników. Wstępna analiza
-              sytuacji i ocena możliwości odzyskania informacji.
+              danych lub problemów z dostępem do nośników.
+              Wstępna analiza sytuacji i ocena możliwości odzyskania informacji.
             </p>
           </div>
 
@@ -487,8 +499,8 @@
           <div class="service-card">
             <h3>Aplikacje i oprogramowanie</h3>
             <p>
-              Tworzenie dedykowanych aplikacji i narzędzi
-              informatycznych dopasowanych do potrzeb firmy.
+              Tworzenie dedykowanych aplikacji i narzędzi informatycznych
+              dopasowanych do potrzeb firmy.
             </p>
           </div>
 
@@ -515,15 +527,18 @@
       <div class="container">
         <div class="about-content">
           <h2 class="section-title">O <span class="accent">MorsData</span></h2>
+
           <p>
             MorsData to działalność skupiona na rozwiązaniach
             informatycznych, danych i oprogramowaniu.
           </p>
+
           <p>
             Stawiamy na praktyczne rozwiązania, indywidualne podejście
             i technologie, które pomagają uporządkować informacje,
             usprawnić procesy oraz rozwijać działalność naszych klientów.
           </p>
+
           <p>
             Realizujemy zarówno niewielkie projekty internetowe,
             jak i zadania wymagające wiedzy programistycznej,
@@ -535,7 +550,10 @@
 
     <section class="contact" id="kontakt">
       <div class="container">
-        <h2 class="section-title">Skontaktuj się <span class="accent">z nami</span></h2>
+        <h2 class="section-title">
+          Skontaktuj się <span class="accent">z nami</span>
+        </h2>
+
         <p class="section-intro">
           Masz pytanie, potrzebujesz pomocy z danymi lub szukasz
           wykonawcy projektu IT? Napisz lub zadzwoń.
@@ -545,8 +563,11 @@
           <div class="contact-card">
             <h3>Adres</h3>
             <p>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=Starowiejska+35%2F7%2C+81-363+Gdynia"
-                 target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=Starowiejska+35%2F7%2C+81-363+Gdynia"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Starowiejska 35/7<br>
                 81-363 Gdynia
               </a>
@@ -560,7 +581,9 @@
 
           <div class="contact-card">
             <h3>E-mail</h3>
-            <p><a href="mailto:MorsDataIt@gmail.com">MorsDataIt@gmail.com</a></p>
+            <p>
+              <a href="mailto:MorsDataIt@gmail.com">MorsDataIt@gmail.com</a>
+            </p>
           </div>
         </div>
 
@@ -570,38 +593,64 @@
           <p><strong>REGON:</strong> 522918640</p>
         </div>
 
-        <form class="contact-form"
-              action="https://formsubmit.co/MorsDataIt@gmail.com"
-              method="POST">
+        <form
+          class="contact-form"
+          action="https://formsubmit.co/MorsDataIt@gmail.com"
+          method="POST"
+        >
           <h3>Wyślij wiadomość</h3>
 
-          <input type="hidden" name="_subject" id="email-subject"
-                 value="Nowe zapytanie ze strony MorsData">
+          <input
+            type="hidden"
+            name="_subject"
+            id="email-subject"
+            value="Nowe zapytanie ze strony MorsData"
+          >
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="true">
 
           <label class="sr-only" for="name">Imię i nazwisko</label>
-          <input id="name" type="text" name="name"
-                 placeholder="Imię i nazwisko" autocomplete="name" required>
+          <input
+            id="name"
+            type="text"
+            name="name"
+            placeholder="Imię i nazwisko"
+            autocomplete="name"
+            required
+          >
 
           <label class="sr-only" for="email">Adres e-mail</label>
-          <input id="email" type="email" name="email"
-                 placeholder="Adres e-mail" autocomplete="email" required>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            placeholder="Adres e-mail"
+            autocomplete="email"
+            required
+          >
 
           <label class="sr-only" for="subject">Temat wiadomości</label>
-          <input id="subject" type="text" name="subject"
-                 placeholder="Temat wiadomości" required>
+          <input
+            id="subject"
+            type="text"
+            name="subject"
+            placeholder="Temat wiadomości"
+            required
+          >
 
           <label class="sr-only" for="message">Treść wiadomości</label>
-          <textarea id="message" name="message"
-                    placeholder="Treść wiadomości" required></textarea>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Treść wiadomości"
+            required
+          ></textarea>
 
           <button type="submit" class="button">Wyślij wiadomość</button>
 
           <p class="privacy-note">
-            Dane podane w formularzu zostaną wykorzystane w celu
-            obsługi zapytania. Formularz korzysta z zewnętrznej
-            usługi FormSubmit.
+            Dane podane w formularzu zostaną wykorzystane w celu obsługi
+            zapytania. Formularz korzysta z zewnętrznej usługi FormSubmit.
           </p>
         </form>
       </div>
